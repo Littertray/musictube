@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Tube</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-rail">
+        <button class="rail-btn active" data-panel="panel-discover">≡</button>
+        <button class="rail-btn" data-panel="panel-favorites">❤</button>
+        <button class="rail-btn" data-panel="panel-playlists">★</button>
+        <button class="rail-btn" data-panel="panel-history">↻</button>
+        <button class="rail-btn" data-panel="panel-settings">⚙</button>
+      </aside>
+
+      <aside class="nav-panel card">
+        <div class="nav-header">
+          <div class="brand-icon">♫</div>
+          <div>
+            <p class="eyebrow">Music Tube</p>
+            <h1>Music Tube</h1>
+          </div>
+        </div>
+
+        <div class="pill-row">
+          <button class="pill active">Alle</button>
+          <button class="pill">Musik</button>
+          <button class="pill">Podcasts</button>
+          <button class="pill">Hörbücher</button>
+        </div>
+
+        <div class="section-title-row">
+          <h2>Lieblingssongs</h2>
+          <button class="icon-button">•••</button>
+        </div>
+
+        <div class="playlist-grid">
+          <article class="playlist-tile">
+            <img src="https://images.unsplash.com/photo-1544456046-7b5cdd9bc12d?auto=format&fit=crop&w=300&q=80" alt="Lieblingssongs" />
+            <span>Lieblingssongs</span>
+          </article>
+          <article class="playlist-tile">
+            <img src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?auto=format&fit=crop&w=300&q=80" alt="Larpzo" />
+            <span>Larpzo</span>
+          </article>
+          <article class="playlist-tile">
+            <img src="https://images.unsplash.com/photo-1485579149621-3123dd979885?auto=format&fit=crop&w=300&q=80" alt="MONTAGEM BÉBADO" />
+            <span>MONTAGEM BÉBADO</span>
+          </article>
+          <article class="playlist-tile">
+            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80" alt="Ambatukam Termuwani" />
+            <span>Ambatukam Termuwani</span>
+          </article>
+        </div>
+
+        <div class="section-title-row">
+          <h2>Wieder reinhören</h2>
+          <button class="text-button" id="allShowBtn">Alle anzeigen</button>
+        </div>
+
+        <div class="grid-four">
+          <article class="card-small" data-search="She Know What She">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80" alt="She Know What She" />
+            <div>
+              <h3>She Know What She</h3>
+              <p>Retro Chill</p>
+            </div>
+          </article>
+          <article class="card-small" data-search="Labubu phonk">
+            <img src="https://images.unsplash.com/photo-1453728013993-6d66e9c9123a?auto=format&fit=crop&w=300&q=80" alt="Labubu phonk" />
+            <div>
+              <h3>Labubu phonk</h3>
+              <p>Night Drive</p>
+            </div>
+          </article>
+          <article class="card-small" data-search="ZAHiDE">
+            <img src="https://images.unsplash.com/photo-1495214783159-3503fd1b572d?auto=format&fit=crop&w=300&q=80" alt="ZAHiDE" />
+            <div>
+              <h3>ZAHiDE</h3>
+              <p>Deep Vibes</p>
+            </div>
+          </article>
+          <article class="card-small" data-search="Nina">
+            <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=300&q=80" alt="Nina" />
+            <div>
+              <h3>Nina</h3>
+              <p>Indie Beats</p>
+            </div>
+          </article>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <div class="top-bar">
+          <div class="search-box">
+            <span>🔎</span>
+            <input id="searchInput" type="search" placeholder="Was möchtest du wiedergeben?" />
+          </div>
+        </div>
+
+        <div class="window-panels">
+          <section id="panel-discover" class="window-panel active">
+            <div class="hero-card">
+              <img class="hero-cover" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=640&q=80" alt="Lieblingssongs" />
+              <div class="hero-meta">
+                <span class="card-tag">Lieblingssongs</span>
+                <h2>No One Noticed</h2>
+                <p>The Marías</p>
+                <div class="button-row">
+                  <button class="primary-btn" id="heroPlayBtn">▶ Abspielen</button>
+                  <button class="secondary-btn" id="heroLikeBtn">♥ Gefällt mir</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="video-display card">
+              <div class="video-display-header">
+                <div>
+                  <p class="eyebrow">Video Vorschau</p>
+                  <h3>Das ausgewählte YouTube-Video</h3>
+                </div>
+              </div>
+              <div id="videoPlayerWrapper" class="video-player-wrapper hidden">
+                <div id="player"></div>
+              </div>
+              <p class="video-display-note">Das Video spielt parallel zur Musik. Du kannst es ansehen, während die Wiedergabe weiterläuft.</p>
+            </div>
+            <div class="card track-card">
+              <div class="card-header">
+                <div>
+                  <p class="eyebrow">Aktuelle Wiedergabe</p>
+                  <h3 id="trackTitle">Hidden Gem</h3>
+                  <p id="trackArtist" class="muted">Artist Channel</p>
+                </div>
+                <div class="track-meta-right">
+                  <div class="track-query">
+                    <span class="muted">Suche:</span>
+                    <strong id="searchQueryText">"musik"</strong>
+                  </div>
+                  <span id="searchCountText">0 Ergebnisse</span>
+                </div>
+              </div>
+
+              <div class="progress-bar-wrapper">
+                <input id="progress" type="range" min="0" max="100" value="0" />
+                <div class="progress-labels">
+                  <span id="timeCurrent">0:00</span>
+                  <span id="timeTotal">0:00</span>
+                </div>
+              </div>
+
+              <ul class="card-list" id="trackList"></ul>
+            </div>
+          </section>
+
+          <section id="panel-favorites" class="window-panel hidden">
+            <div class="card section-card">
+              <div class="card-header">
+                <div>
+                  <p class="eyebrow">Favoriten</p>
+                  <h3>Deine Lieblingssongs</h3>
+                </div>
+              </div>
+              <ul class="card-list" id="favoritesList">
+                <li class="track-item">Noch keine Favoriten.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="panel-playlists" class="window-panel hidden">
+            <div class="card section-card">
+              <div class="card-header">
+                <div>
+                  <p class="eyebrow">Playlists</p>
+                  <h3>Gespeicherte Wiedergabelisten</h3>
+                </div>
+              </div>
+              <ul class="card-list" id="playlistsList">
+                <li class="track-item">Keine gespeicherten Playlists.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="panel-history" class="window-panel hidden">
+            <div class="card section-card">
+              <div class="card-header">
+                <div>
+                  <p class="eyebrow">Verlauf</p>
+                  <h3>Zuletzt gespielt</h3>
+                </div>
+              </div>
+              <ul class="card-list" id="historyList">
+                <li class="track-item">Noch keine Historie.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="panel-settings" class="window-panel hidden">
+            <div class="card section-card">
+              <div class="card-header">
+                <div>
+                  <p class="eyebrow">Einstellungen</p>
+                  <h3>Musiksteuerung</h3>
+                </div>
+              </div>
+              <div class="settings-copy">
+                <p>Wähle eines der Seitensymbole, um ein Verzeichnis zu öffnen. Wenn du ein anderes Verzeichnis auswählst, wird das vorherige geschlossen.</p>
+                <p>Die Suche verwendet den lokalen Proxy-Server für echte YouTube-Musik-Vorschläge.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="bottom-player-bar">
+      <div class="player-info">
+        <img src="https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg" alt="Hidden Gem" />
+        <div>
+          <div id="bottomTrackTitle" class="bottom-title">Hidden Gem</div>
+          <div id="bottomTrackArtist" class="player-subtitle">Artist Channel</div>
+        </div>
+      </div>
+      <div class="player-controls">
+        <button class="control-btn" id="prevBtn">⏮</button>
+        <button class="control-btn play" id="playPauseBtn">▶</button>
+        <button class="control-btn" id="nextBtn">⏭</button>
+      </div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
