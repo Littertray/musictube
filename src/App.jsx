@@ -9,7 +9,7 @@ import PlaylistsScreen from './app/playlists/PlaylistsScreen.jsx';
 import SettingsScreen from './app/settings/SettingsScreen.jsx';
 import { searchYouTube } from './features/youtube/index.js';
 import { loadPlaylists, addSong } from './features/playlist/index.js';
-import { toggleFavorite } from './features/favorites/index.js';
+import { getFavorites, toggleFavorite } from './features/favorites/index.js';
 
 const screens = [
   { id: 'home', label: 'Home' },
@@ -54,6 +54,7 @@ function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
   const [searchError, setSearchError] = useState(null);
+  const [isSearching, setIsSearching] = useState(false);
   const [currentTrack, setCurrentTrack] = useState(defaultSong);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playlists, setPlaylists] = useState(loadPlaylists());
@@ -190,13 +191,16 @@ function App() {
   const performSearch = useCallback(async (query) => {
     setSearchQuery(query);
     setSearchError(null);
-    if (!query.trim()) { setSearchResults([]); return; }
+    setSearchResults([]);
+    if (!query.trim()) return;
+    setIsSearching(true);
     try {
       const results = await searchYouTube(query);
       setSearchResults(results);
     } catch {
-      setSearchError('Search failed. Make sure the backend server is running.');
-      setSearchResults([]);
+      setSearchError('Search failed. The server might be starting up — try again in 30 seconds.');
+    } finally {
+      setIsSearching(false);
     }
   }, []);
 
@@ -208,6 +212,7 @@ function App() {
             searchQuery={searchQuery}
             searchResults={searchResults}
             searchError={searchError}
+            isSearching={isSearching}
             onSearch={performSearch}
             favorites={favorites}
             onToggleFavorite={handleToggleFavorite}
